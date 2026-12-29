@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md. Alamgir Mia — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elev: #0e1626;
+      --card: rgba(17, 27, 46, 0.72);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f3f6fc;
+      --muted: #9fb0c8;
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.18);
+      --cyan: #38bdf8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Times New Roman", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Ambient background glow */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(234, 179, 8, 0.14), transparent 36%),
+        radial-gradient(circle at 86% 24%, rgba(56, 189, 248, 0.15), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.12), transparent 45%);
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 56px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      color: #fde047;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      line-height: 1.03;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p.lead {
+      font-size: 1.06rem;
+      color: var(--muted);
+      max-width: 58ch;
+      margin-bottom: 10px;
+    }
+
+    .location {
+      color: var(--cyan);
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 26px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #facc15, #eab308);
+      color: #090d16;
+      box-shadow: 0 10px 28px rgba(234, 179, 8, 0.28);
+    }
+
+    .btn-ghost {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    /* Gorgeous Portrait Frame */
+    .portrait-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .portrait-ring {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      aspect-ratio: 3 / 4;
+      border-radius: 28px;
+      padding: 10px;
+      background: linear-gradient(145deg, rgba(234, 179, 8, 0.65), rgba(56, 189, 248, 0.35), rgba(255, 255, 255, 0.08));
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.58),
+        0 0 60px rgba(234, 179, 8, 0.16);
+    }
+
+    .portrait-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      background: var(--bg-elev);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 16%;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .portrait-ring:hover .portrait-frame img {
+      transform: scale(1.03);
+    }
+
+    .portrait-caption {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .portrait-caption strong { color: #fde047; }
+
+    /* Sections */
+    section { padding: 54px 0; }
+
+    .section-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2rem, 3.6vw, 2.7rem);
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 26px;
+      max-width: 65ch;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(234, 179, 8, 0.45);
+      transform: translateY(-3px);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card ul { padding-left: 18px; }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .links-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--gold);
+      background: rgba(234, 179, 8, 0.1);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #10b981;
+      color: #052e16;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 12px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 40px; }
+      .portrait-wrap { order: -1; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .top-notice {
+  width: 100%;
+  background: linear-gradient(90deg, rgba(185, 28, 28, 0.35), rgba(234, 179, 8, 0.22), rgba(185, 28, 28, 0.35));
+  border-bottom: 1px solid rgba(248, 113, 113, 0.45);
+  color: #fef2f2;
+  text-align: center;
+  padding: 9px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.links-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.links-grid .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.links-grid .chip svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Hover / Brand Colors */
+.links-grid .chip[href*="wa.me"] svg { color: #25D366; }
+.links-grid .chip[href*="wa.me"]:hover { background: rgba(37, 211, 102, 0.15); border-color: #25D366; transform: translateY(-2px); }
+
+.links-grid .chip[href*="youtube.com"] svg { color: #FF0000; }
+.links-grid .chip[href*="youtube.com"]:hover { background: rgba(255, 0, 0, 0.15); border-color: #FF0000; transform: translateY(-2px); }
+
+.links-grid .chip[href*="facebook.com"] svg { color: #1877F2; }
+.links-grid .chip[href*="facebook.com"]:hover { background: rgba(24, 119, 242, 0.15); border-color: #1877F2; transform: translateY(-2px); }
+
+.links-grid .chip[href*="lnkd.in"] svg { color: #0A66C2; }
+.links-grid .chip[href*="lnkd.in"]:hover { background: rgba(10, 102, 194, 0.15); border-color: #0A66C2; transform: translateY(-2px); }
+
+.links-grid span.chip svg { color: #1DBF73; }
+.links-grid span.chip:hover { background: rgba(29, 191, 115, 0.15); border-color: #1DBF73; transform: translateY(-2px); }
+img[src="nasa-certificate.jpg"] {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+  </style>
+</head>
+<body>
+  <div class="top-notice" role="status">
+  ধূমপানসহ যেকোনো মাদকদ্রব্য স্বাস্থ্যের জন্য ক্ষতিকর।
+</div>
+  <div class="ambient"></div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">Md. Alamgir <span>Mia</span></a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero with your exact uploaded photo -->
+    <section class="hero">
+      <div>
+        <div class="badge">B.Sc. Economics (BUBT) • Open for Work</div>
+        <h1>Md. Alamgir Mia</h1>
+        <p class="lead">
+          B.Sc. in Economics undergraduate at BUBT, focused on macroeconomic analysis,
+          Microsoft Office &amp; Access data organization, research, and short-form content.
+        </p>
+        <p class="location">Tejgaon, Dhaka, Bangladesh</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://wa.me/8801540099406" target="_blank" rel="noopener">WhatsApp</a>
+          <button class="btn btn-ghost" type="button" id="copyEmailBtn">Copy Email</button>
+          <a class="btn btn-ghost" href="#projects">View Work</a>
+        </div>
+      </div>
+
+      <div class="portrait-wrap">
+        <div class="portrait-ring">
+          <div class="portrait-frame">
+            <img
+              src="WhatsApp Image 2026-12-29 at 12.16.14 PM.jpeg"
+              alt="Md. Alamgir Mia portrait in suit and tie"
+            />
+            <div class="portrait-caption">
+              <span><strong>Economics</strong> • BUBT</span>
+              <span>Dhaka, BD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">About</h2>
+      <p class="section-sub">
+        3rd Semester B.Sc. in Economics student at Bangladesh University of Business and Technology (BUBT),
+        expected graduation 2030. Fluent in Bengali (native), English (academic &amp; general communication), and Hindi.
+      </p>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title">Skills &amp; Tools</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag">Office &amp; Database</span>
+          <h3>Microsoft Suite</h3>
+          <ul>
+            <li>Microsoft Excel</li>
+            <li>Microsoft PowerPoint</li>
+            <li>Microsoft Word</li>
+            <li>Microsoft Access</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Research &amp; Workflow</span>
+          <h3>Academic &amp; Digital</h3>
+          <ul>
+            <li>Macroeconomic &amp; policy analysis</li>
+            <li>Structured slide presentations</li>
+            <li>Web research &amp; email workflows</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Languages &amp; Freelance</span>
+          <h3>Communication</h3>
+          <ul>
+            <li>Bengali, English, Hindi</li>
+            <li>Short-form content (@neycr756)</li>
+            <li>Fiverr account (add profile URL)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Projects &amp; Work Samples</h2>
+      <div class="grid-2">
+        <article class="card">
+          <span class="tag">Policy / Course Paper</span>
+          <h3>Economic Opportunities and Challenges in Bangladesh</h3>
+          <p>
+            Principles of Economics / Bangladesh Economy assignment examining FY2023–26 macroeconomic indicators,
+            RMG &amp; digital finance opportunities, banking/energy/tax bottlenecks, and the deferred 2029 LDC graduation.
+          </p>
+          <a class="project-link" href="https://drive.google.com/drive/project/1GepgrNjui95YxDhj3O8VtRDz6_jsaFw?usp=drive_link" target="_blank" rel="noopener">
+        View Paper ->
+      </a>
+        </article>
+        <article class="card">
+          <span class="tag">Group Presentation (PPTX)</span>
+          <h3>The Sociology of Gossip — Bangladesh Perspective</h3>
+          <p>
+            Team Alpha (Introduction to Sociology, BUBT). Presented Chapters 7, 8 &amp; 9 covering digital transformation,
+            viral gossip, cyber surveillance, and socio-psychological impacts.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="credentials">
+      <h2 class="section-title">Certifications &amp; Activities</h2>
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag">Certificate</span>
+          <h3>2026 NASA Space Apps Challenge</h3>
+          <p>Galactic Team Member (November 14–15, 2026) — certificate PDF ready to link.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Expo</span>
+          <h3>International Fire, Safety &amp; Security Expo (IFSSE) 2026</h3>
+          <p>Participant — Dhaka, Bangladesh.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2 class="section-title">Education</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag">2026 – Present</span>
+          <h3>B.Sc. in Economics</h3>
+          <p>BUBT (3rd Semester, Expected 2030)</p>
+        </div>
+        <div class="card">
+          <span class="tag">2025</span>
+          <h3>H.S.C. (Humanities)</h3>
+          <p>Mohammadpur Government College • GPA 3.92</p>
+        </div>
+        <div class="card">
+          <span class="tag">2023</span>
+          <h3>S.S.C. (Science)</h3>
+          <p>Fulbari Jachhi Mia Model Govt. High School • GPA 4.56</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="for contact">
+      <h2 class="section-title">Contact &amp; Links</h2>
+      <div class="card">
+        <p>Phone / Call: <strong>01540-099406</strong> • Email: <strong>alamgira1225@gmail.com</strong></p>
+        <div class="links-grid">
+  <a class="chip" href="https://wa.me/8801540099406" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A12 12 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5zM12 21.9c-1.8 0-3.6-.5-5.2-1.4l-.4-.2-3.7 1 1-3.6-.3-.4A9.8 9.8 0 0 1 2.1 12C2.1 6.5 6.5 2.1 12 2.1c2.6 0 5.1 1 7 2.9s2.9 4.4 2.9 7c0 5.4-4.4 9.9-9.9 9.9zm5.4-7.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6.2-.4c.1-.2 0-.4 0-.5s-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1 2.1 3.3 5.2 4.5c.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4s.3-1.3.2-1.4-.2-.2-.5-.3z"/></svg>
+    WhatsApp
+  </a>
+
+  <a class="chip" href="https://youtube.com/@neycr756?si=onfvyTkMh-v9vZlH" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+    YouTube (@neycr756)
+  </a>
+
+  <a class="chip" href="https://www.facebook.com/share/1FnJTrpPer/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.7 0H1.3C.6 0 0 .6 0 1.3v21.4c0 .7.6 1.3 1.3 1.3h11.5v-9.3H9.7v-3.6h3.1V8.4c0-3.1 1.9-4.8 4.7-4.8 1.3 0 2.5.1 2.8.1v3.2h-1.9c-1.5 0-1.8.7-1.8 1.8v2.3h3.6l-.5 3.6h-3.1V24h6.1c.7 0 1.3-.6 1.3-1.3V1.3C24 .6 23.4 0 22.7 0z"/></svg>
+    Facebook
+  </a>
+
+  <a class="chip" href="https://lnkd.in/p/gfFt9TpU" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.2V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.4H3.5V9h3.6v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.8v20.4C0 23.2.8 24 1.8 24h20.4c1 0 1.8-.8 1.8-1.8V1.8C24 .8 23.2 0 22.2 0z"/></svg>
+    LinkedIn Post
+  </a>
+
+  <span class="chip">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">fi</text></svg>
+    Fiverr: Wait for few minutes
+  </span>
+</div>
+      </div>
+    </section>
+    <img src="nasa-certificate.jpg.jpeg" alt="NASA Space Apps Challenge Certificate" style="width:100%; height:auto; border-radius:12px;">
+  </main>
+
+  <footer>
+    <div class="container">Md. Alamgir Mia • Tejgaon, Dhaka, Bangladesh</div>
+  </footer>
+
+  <div class="toast" id="toast">Email copied: alamgira1225@gmail.com</div>
+
+  <script>
+    const copyBtn = document.getElementById("copyEmailBtn");
+    const toast = document.getElementById("toast");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("alamgira1225@gmail.com");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2200);
+      } catch {
+        window.location.href = "mailto:alamgira1225@gmail.com";
+      }
+    });
+  </script>
+</body>
+</html>
