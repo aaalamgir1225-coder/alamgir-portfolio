@@ -417,14 +417,50 @@
       width: 100%;
       height: auto;
       border-radius: 12px;
-    }
+  }
+ .drug-notice {
+  overflow: hidden;
+  white-space: nowrap;
+  background: #221114;
+  color: #ffe0e0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.drug-notice-track {
+  display: inline-block;
+  padding-left: 100%;
+  animation: notice-right-to-left 15s linear infinite;
+}
+
+.drug-notice:hover .drug-notice-track {
+  animation-play-state: paused;
+}
+
+@keyframes notice-right-to-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drug-notice-track {
+    animation: none;
+    padding-left: 0;
+  }
+}
   </style>
 </head>
 <body>
-  <div class="top-notice" role="status">
-    ধূমপানসহ যেকোনো মাদকদ্রব্য স্বাস্থ্যের জন্য ক্ষতিকর।
+ <div class="drug-notice" role="region" aria-label="সতর্কবার্তা">
+  <div class="drug-notice-track">
+    <span> ধূমপানসহ যেকোনো মাদকদ্রব্য স্বাস্থ্যের জন্য ক্ষতিকর।</span>
   </div>
-  <div class="ambient"></div>
+</div>
 
   <header>
     <div class="container nav">
